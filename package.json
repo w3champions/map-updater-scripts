@@ -12,7 +12,7 @@
     "build:defs": "ts-node scripts/dev"
   },
   "dependencies": {
-    "w3gjs": "^3.1.0",
+    "w3gjs": "^4.4.0",
     "w3ts": "3.0.2"
   },
   "devDependencies": {
