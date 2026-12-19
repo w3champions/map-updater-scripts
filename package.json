@@ -16,7 +16,7 @@
     "w3ts": "3.0.2"
   },
   "devDependencies": {
-    "@jamiephan/casclib": "^0.0.2",
+    "@jamiephan/casclib": "^0.4.0",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^22.20.8",
     "@types/pako": "^2.0.4",

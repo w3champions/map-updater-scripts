@@ -1,4 +1,4 @@
-import * as casclib from '@jamiephan/casclib'
+import { Storage } from '@jamiephan/casclib'
 import {IniFile} from "mdx-m3-viewer-th/dist/cjs/parsers/ini/file"
 import {parseMDX} from 'war3-model';
 import * as fs from 'fs-extra';
@@ -10,9 +10,9 @@ const WC3_GAME_BASE_DIRECTORY = "D:\\Games\\Warcraft III";
 generateModelHeights("unit-model-height-data.json")
 
 function generateModelHeights(resultFilePath: string) {
-    const storageHandle = casclib.openStorageSync(WC3_GAME_BASE_DIRECTORY)
+    const storage = Storage.open(WC3_GAME_BASE_DIRECTORY)
     try {
-        const unitSkinBuffer = casclib.readFileSync(storageHandle, "war3.w3mod:units\\unitskin.txt")
+        const unitSkinBuffer = storage.readFile("war3.w3mod:units\\unitskin.txt")
 
         const unitSkinIni: IniFile = new IniFile();
         unitSkinIni.load(unitSkinBuffer.toString("utf8"));
@@ -25,12 +25,12 @@ function generateModelHeights(resultFilePath: string) {
 
             const file = section.get("file")!;
             if (file != undefined) {
-                const modelHeight = getModelHeightFromFile(storageHandle, file, false);
+                const modelHeight = getModelHeightFromFile(storage, file, false);
                 sdHeight = modelHeight;
                 hdHeight = modelHeight;
             } else {
-                sdHeight = getModelHeightFromFile(storageHandle, section.get("file:sd")!, false);
-                hdHeight = getModelHeightFromFile(storageHandle, section.get("file:hd")!, true);
+                sdHeight = getModelHeightFromFile(storage, section.get("file:sd")!, false);
+                hdHeight = getModelHeightFromFile(storage, section.get("file:hd")!, true);
             }
 
             modelHeights.set(unitType, {sdHeight, hdHeight})
@@ -38,18 +38,18 @@ function generateModelHeights(resultFilePath: string) {
 
         fs.writeFileSync(resultFilePath, JSON.stringify(Object.fromEntries(modelHeights), null, 2))
     } finally {
-        casclib.closeStorage(storageHandle);
+        storage.close();
     }
 }
 
-function getModelHeightFromFile(storageHandle: any, filePath: string, isHd: boolean = false) {
+function getModelHeightFromFile(storage: Storage, filePath: string, isHd: boolean = false) {
     try {
         const fullPath = isHd ?
             `war3.w3mod:_hd.w3mod:${filePath}.mdx` :
             `war3.w3mod:${filePath}.mdx`;
 
         console.log(fullPath)
-        const arrayBuffer = readFileFromCasc(storageHandle, fullPath);
+        const arrayBuffer = readFileFromCasc(storage, fullPath);
         const model = parseMDX(arrayBuffer);
 
         // This is a guess, but it works for most models
@@ -62,9 +62,9 @@ function getModelHeightFromFile(storageHandle: any, filePath: string, isHd: bool
 
 }
 
-function readFileFromCasc(storageHandle: any, filePath: string) {
-    // Sometimes `readFileSync()` returns buffer bigger then the file size, so we slice it
-    const buffer = casclib.readFileSync(storageHandle, filePath);
-    const size = casclib.findFilesSync(storageHandle, filePath)[0].fileSize;
+function readFileFromCasc(storage: Storage, filePath: string) {
+    // Sometimes `readFile()` returns buffer bigger then the file size, so we slice it
+    const buffer = storage.readFile(filePath);
+    const size = storage.getFileSize(filePath);
     return toArrayBuffer(buffer.subarray(0, size));
 }
