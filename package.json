@@ -18,7 +18,7 @@
   "devDependencies": {
     "@jamiephan/casclib": "^0.4.0",
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "@types/pako": "^2.0.4",
     "fs-extra": "^11.4.1",
     "lua-types": "^2.15.0",
