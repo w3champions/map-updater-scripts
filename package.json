@@ -12,30 +12,30 @@
     "build:defs": "ts-node scripts/dev"
   },
   "dependencies": {
-    "w3gjs": "^3.0.0",
-    "w3ts": "^3.0.2"
+    "w3gjs": "^4.4.0",
+    "w3ts": "3.0.2"
   },
   "devDependencies": {
-    "@jamiephan/casclib": "^0.0.2",
+    "@jamiephan/casclib": "^1.0.0",
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^22.15.17",
-    "@types/pako": "^2.0.3",
-    "fs-extra": "^11.3.0",
-    "lua-types": "^2.13.1",
+    "@types/node": "^26.6.12",
+    "@types/pako": "^2.0.4",
+    "fs-extra": "^11.4.1",
+    "lua-types": "^2.15.0",
     "luamin": "^1.0.4",
-    "mdx-m3-viewer-th": "^5.13.3",
+    "mdx-m3-viewer-th": "^5.13.4",
     "npm-watch": "^0.13.0",
     "ts-node": "^10.9.2",
     "tsconfig-paths": "^4.2.0",
     "tsutils": "^3.21.0",
     "typescript": "5.9.3",
     "typescript-to-lua": "1.34.0",
-    "war3-model": "^4.0.0",
-    "war3-objectdata-th": "^0.2.10",
+    "war3-model": "^4.0.1",
+    "war3-objectdata-th": "^0.2.11",
     "war3-transformer": "^3.0.10",
-    "war3-types-strict": "^0.1.3",
+    "war3-types-strict": "^0.1.4",
     "war3tstlhelper": "^1.0.1",
-    "winston": "^3.17.0"
+    "winston": "^3.19.0"
   },
   "watch": {
     "build:defs": {
@@ -45,5 +45,8 @@
       "extensions": "lua",
       "legacyWatch": true
     }
+  },
+  "engines": {
+    "node": ">=26.15.1"
   }
 }

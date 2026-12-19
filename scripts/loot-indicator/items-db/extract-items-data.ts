@@ -1,4 +1,4 @@
-import * as casclib from '@jamiephan/casclib'
+import { Storage } from '@jamiephan/casclib'
 import SlkFile from "mdx-m3-viewer-th/dist/cjs/parsers/slk/file"
 import * as fs from 'fs-extra';
 import {toArrayBuffer} from "../../utils";
@@ -15,9 +15,9 @@ interface ItemData {
 generateItemsData("extracted-items-data.json")
 
 function generateItemsData(resultFilePath: string) {
-    const storageHandle = casclib.openStorageSync(WC3_GAME_BASE_DIRECTORY)
+    const storage = Storage.open(WC3_GAME_BASE_DIRECTORY)
     try {
-        const unitDataBuffer = casclib.readFileSync(storageHandle, "war3.w3mod:units\\itemdata.slk")
+        const unitDataBuffer = storage.readFile("war3.w3mod:units\\itemdata.slk")
         const itemDataSlk = new SlkFile();
         itemDataSlk.load(unitDataBuffer.toString("utf8"));
 
@@ -40,13 +40,13 @@ function generateItemsData(resultFilePath: string) {
         fs.writeFileSync(resultFilePath, JSON.stringify(Object.fromEntries(itemDataById), null, 2))
         console.log("Total items extracted: " + itemDataById.size)
     } finally {
-        casclib.closeStorage(storageHandle);
+        storage.close();
     }
 }
 
-function readFileFromCasc(storageHandle: any, filePath: string) {
-    // Sometimes `readFileSync()` returns buffer bigger then the file size, so we slice it
-    const buffer = casclib.readFileSync(storageHandle, filePath);
-    const size = casclib.findFilesSync(storageHandle, filePath)[0].fileSize;
+function readFileFromCasc(storage: Storage, filePath: string) {
+    // Sometimes `readFile()` returns buffer bigger then the file size, so we slice it
+    const buffer = storage.readFile(filePath);
+    const size = storage.getFileSize(filePath);
     return toArrayBuffer(buffer.subarray(0, size));
 }
